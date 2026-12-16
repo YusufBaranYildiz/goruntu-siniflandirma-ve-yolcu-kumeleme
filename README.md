@@ -1,36 +1,36 @@
-# 07 · Görüntü Sınıflandırma ve Havalimanı Yolcu Kümeleme
+# Görüntü Sınıflandırma ve Yolcu Kümeleme
 
-Bu ödevde iki farklı veri türüyle çalıştım. İlk notebook görüntü verisinde evrişimli sinir ağı kurarken ikinci notebook havalimanı yolcu trafiğini klasik kümeleme yöntemleriyle inceliyor.
+İki farklı veri türünde denetimli ve denetimsiz öğrenme akışlarını bir araya getiren bir bilgisayarlı görü ve analitik projesi. İlk notebook CIFAR-10 görüntüleri için evrişimli sinir ağı eğitirken ikinci notebook havalimanı yolcu trafiğini kümeleme yöntemleriyle inceler.
 
-## Çalışmalar
+## Projeler
 
 ### CIFAR-10 görüntü sınıflandırması
 
-[CIFAR_10 Classification.ipynb](CIFAR_10%20Classification.ipynb) içinde görüntüler normalize ediliyor, etiketler one-hot biçimine dönüştürülüyor ve on sınıflı bir CNN eğitiliyor. Modelin test doğruluğu `%77,8`.
+[cifar10-goruntu-siniflandirma.ipynb](cifar10-goruntu-siniflandirma.ipynb) içinde görüntüler normalize edilir, etiketler one-hot biçimine dönüştürülür ve on sınıflı bir CNN eğitilir. Modelin test doğruluğu `%77,8` seviyesindedir.
 
-Sınıf bazlı sonuçlar nesne grupları arasındaki zorluk farkını açıkça gösteriyor. `automobile` sınıfında F1 skoru `0,89`, `ship` sınıfında `0,86`, `horse` sınıfında `0,83` seviyesinde. Buna karşılık `cat` sınıfı `0,59`, `bird` sınıfı `0,68` ve `dog` sınıfı `0,71` F1 skorlarıyla modelin daha çok zorlandığı gruplar arasında.
+Sınıf bazlı sonuçlar nesne grupları arasındaki zorluk farkını gösterir. `automobile` sınıfında F1 skoru `0,89`, `ship` sınıfında `0,86`, `horse` sınıfında `0,83` seviyesindedir. `cat` sınıfı `0,59`, `bird` sınıfı `0,68` ve `dog` sınıfı `0,71` F1 skorlarıyla modelin daha çok zorlandığı gruplar arasındadır.
 
 ### San Francisco Havalimanı yolcu kümeleri
 
-[San Francisco Airport - Clustering.ipynb](San%20Francisco%20Airport%20-%20Clustering.ipynb) çalışmasında yolcu trafiği kayıtları temizlenip ölçeklendiriliyor. KMeans, DBSCAN ve Agglomerative Clustering yöntemleri karşılaştırılıyor. KMeans için yaklaşık `0,670`, Agglomerative için `0,700`, DBSCAN için `0,505` silhouette skoru elde ediliyor.
+[sfo-yolcu-kumeleme.ipynb](sfo-yolcu-kumeleme.ipynb) çalışmasında yolcu trafiği kayıtları temizlenip ölçeklendirilir. KMeans, DBSCAN ve Agglomerative Clustering yöntemleri karşılaştırılır. KMeans için yaklaşık `0,670`, Agglomerative için `0,700`, DBSCAN için `0,505` silhouette skoru elde edilir.
 
-KMeans çözümünde üç küme oluşuyor. Kayıtların yaklaşık `%87`si tek bir düşük trafikli kümede toplanıyor. Bu kümenin ortalama yolcu sayısı `11.577`, medyanı ise `7.865`. Ortalamanın medyandan belirgin biçimde yüksek olması güçlü sağa çarpık bir dağılımı gösteriyor. Küçük ama çok yüksek yolcu hacimli diğer iki küme, verinin yoğun kuyruk kısmını oluşturuyor.
+KMeans çözümünde üç küme oluşur. Kayıtların yaklaşık `%87`si tek bir düşük trafikli kümede toplanır. Bu kümenin ortalama yolcu sayısı `11.577`, medyanı ise `7.865` olur. Ortalamanın medyandan belirgin biçimde yüksek olması güçlü sağa çarpık bir dağılımı gösterir. Küçük ama çok yüksek yolcu hacimli diğer iki küme, verinin yoğun kuyruk kısmını oluşturur.
 
-![SFO yolcu trafiği kümeleme grafiği](clustering.png)
+![SFO yolcu trafiği kümeleme grafiği](sfo-kumeleme.png)
 
 ## Dosyalar
 
 | Dosya | Açıklama |
 | --- | --- |
-| [CIFAR_10 Classification.ipynb](CIFAR_10%20Classification.ipynb) | CNN eğitimi, test değerlendirmesi ve sınıf bazlı karışıklık analizi |
-| [San Francisco Airport - Clustering.ipynb](San%20Francisco%20Airport%20-%20Clustering.ipynb) | Veri temizleme, kümeleme karşılaştırması, silhouette ve elbow analizi |
-| [clustering.png](clustering.png) | SFO çalışmasında kullanılan kümeleme grafiği |
+| [cifar10-goruntu-siniflandirma.ipynb](cifar10-goruntu-siniflandirma.ipynb) | CNN eğitimi, test değerlendirmesi ve sınıf bazlı karışıklık analizi |
+| [sfo-yolcu-kumeleme.ipynb](sfo-yolcu-kumeleme.ipynb) | Veri temizleme, kümeleme karşılaştırması, silhouette ve elbow analizi |
+| [sfo-kumeleme.png](sfo-kumeleme.png) | SFO çalışmasında üretilen kümeleme grafiği |
 
-## Veri seti
+## Veri Seti
 
-CIFAR-10 görüntüleri çalışma sırasında standart Keras veri yükleyicisiyle indirildiği için ayrıca depoya eklenmedi. Havalimanı çalışması ise `air-traffic-passenger-statistics.csv` dosyasını bekliyor. Bu CSV de depoda bulunmuyor. Notebooku yeniden çalıştırmak için dosyayı depo köküne yerleştirmeniz gerekiyor.
+CIFAR-10 görüntüleri çalışma sırasında standart Keras veri yükleyicisiyle indirildiği için ayrıca depoya eklenmedi. Havalimanı çalışması `air-traffic-passenger-statistics.csv` dosyasını depo kökünde bekler. Bu CSV de depoda bulunmaz.
 
-## Çalıştırma
+## Kurulum ve Çalıştırma
 
 ```powershell
 python -m pip install tensorflow pandas numpy scikit-learn matplotlib seaborn jupyter
